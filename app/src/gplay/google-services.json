@@ -1,32 +1,79 @@
 {
   "project_info": {
-    "project_number": "",
-    "project_id": ""
+    "project_number": "911830853018",
+    "project_id": "project-t12-480615",
+    "storage_bucket": "project-t12-480615.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "",
+        "mobilesdk_app_id": "1:911830853018:android:bd223d01e4f41f53924623",
         "android_client_info": {
-          "package_name": "com.nextcloud.client"
+          "package_name": "vip.hailua.file"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "911830853018-13teuab6d4nuf1oqi5ci6v5399tp1bvs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": ""
+          "current_key": "AIzaSyBRVfkGZpkNwS4uU28DrwnGONW0RmP76cE"
         }
       ],
       "services": {
-        "analytics_service": {
-          "status": 1
-        },
         "appinvite_service": {
-          "status": 1,
-          "other_platform_oauth_client": []
-        },
-        "ads_service": {
-          "status": 1
+          "other_platform_oauth_client": [
+            {
+              "client_id": "911830853018-13teuab6d4nuf1oqi5ci6v5399tp1bvs.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "911830853018-64g4dtj6u5ta0fh9qab5t2oqmv87306m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "vip.hailua.talk"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:911830853018:android:18791c779f3ad007924623",
+        "android_client_info": {
+          "package_name": "vip.hailua.talk"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "911830853018-13teuab6d4nuf1oqi5ci6v5399tp1bvs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRVfkGZpkNwS4uU28DrwnGONW0RmP76cE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "911830853018-13teuab6d4nuf1oqi5ci6v5399tp1bvs.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "911830853018-64g4dtj6u5ta0fh9qab5t2oqmv87306m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "vip.hailua.talk"
+              }
+            }
+          ]
         }
       }
     }

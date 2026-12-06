@@ -112,7 +112,7 @@ android {
             "TEST_SERVER_PASSWORD" to ncTestServerPassword.toString(),
             "disableAnalytics" to "true"
         )
-        applicationId = "com.nextcloud.client"
+        applicationId = "vip.hailua.file"
         minSdk = 28
         targetSdk = 36
         compileSdk = 37
@@ -160,8 +160,10 @@ android {
             }
 
             register("gplay") {
-                applicationId = "com.nextcloud.client"
+                applicationId = "vip.hailua.file"
                 dimension = "default"
+                versionCode = 1
+                versionName = "1.0.0"
             }
 
             register("huawei") {
