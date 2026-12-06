@@ -49,7 +49,7 @@
     <bool name="share_via_link_feature">true</bool>
     <bool name="share_with_users_feature">true</bool>
     <bool name="show_external_links">true</bool>
-    <bool name="show_outdated_server_warning">true</bool>
+    <bool name="show_outdated_server_warning">false</bool>
     <bool name="is_branded_client">true</bool>
     <bool name="is_branded_plus_client">false</bool>
 
