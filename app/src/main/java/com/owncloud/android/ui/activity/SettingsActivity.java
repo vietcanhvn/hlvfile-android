@@ -700,8 +700,10 @@ public class SettingsActivity extends PreferenceActivity
     private void setupAllFilesAccessPreference(PreferenceCategory category) {
         Preference allFilesAccess = findPreference("allFilesAccess");
 
-        if (PermissionUtil.checkAllFilesAccess()) {
+        boolean allFilesAccessNotDeclared = MainApp.isClientBranded() && com.nextcloud.utils.BuildHelper.INSTANCE.isFlavourGPlay();
+        if (PermissionUtil.checkAllFilesAccess() || allFilesAccessNotDeclared) {
             category.removePreference(allFilesAccess);
+            return;
         } else {
             if (allFilesAccess.getParent() == null) {
                 category.addPreference(allFilesAccess);
