@@ -11,7 +11,7 @@
     <bool name="dev_version_direct_download_enabled">false</bool>
 
     <!-- App name  and other strings-->
-    <string name="app_name">HLVFile</string>
+    <string name="app_name">HaiLua Files</string>
     <string name="account_type">vip.hailua.file</string>     <!-- better if was a domain name; but changing it now would require migrate accounts when the app is updated -->
     <string name="authority">vip.hailua.file.provider</string>    <!-- better if was the app package with ".provider" appended ; it identifies the provider -->
     <string name="users_and_groups_search_authority">vip.hailua.file.providers.UsersAndGroupsSearchProvider</string>
@@ -22,7 +22,7 @@
     <string name="db_file">hlvfile.db</string>
     <string name="db_name">hlvfile</string>
     <string name="data_folder">hlvfile</string>
-    <string name="default_display_name_for_root_folder">HLVFile</string>
+    <string name="default_display_name_for_root_folder">HaiLua Files</string>
     <string name="nextcloud_user_agent">Mozilla/5.0 (Android) Nextcloud-android/35.0.2%2$s</string>
     <string name="office_user_agent">Mozilla/5.0 (Android %1$s) Mobile Nextcloud-android/35.0.2</string>
     <string name="name_for_branded_user_agent">HLVFile</string>
