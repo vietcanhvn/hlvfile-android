@@ -87,7 +87,8 @@
     <bool name="help_enabled">false</bool>
     <string name="url_help"></string>
     <bool name="privacy_enabled">true</bool>
-    <string name="privacy_url">https://nex.xemthem.link/hlvfile/privacy</string>
+    <!-- HaiLua: a value starting with "/" is a path on the signed-in account's server -->
+    <string name="privacy_url">/hlvfile/privacy</string>
     <bool name="imprint_enabled">false</bool>
     <bool name="recommend_enabled">false</bool>
     <bool name="logger_enabled">false</bool>
@@ -128,11 +129,13 @@
     <string name="login_data_own_scheme" translatable="false">hlvfile</string>
     <!-- url for webview login, with the protocol prefix and with full url (normally /index.php/login/flow)
     If set, will replace all other login methods available -->
-    <string name="webview_login_url" translatable="false">https://nex.xemthem.link/index.php/login/v2</string>
+    <!-- HaiLua: empty so the user can type any server (Login Flow v2 in the browser); not locked to a domain -->
+    <string name="webview_login_url" translatable="false"></string>
 
     <!--    [{\"name\":\"name1\",\"url\":\"url\"},{\"name\":\"name2\",\"url\":\"url1\"}]-->
     <string name="enforce_servers" translatable="false"></string>
-    <string name="suggested_server" translatable="false"></string>
+    <!-- HaiLua: editable suggestion pre-filled in the server field -->
+    <string name="suggested_server" translatable="false">https://nex.xemthem.link</string>
 
     
     <!-- Files becomes Home -->
