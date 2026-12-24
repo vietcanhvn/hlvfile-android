@@ -31,7 +31,8 @@ public final class ThemeUtils {
         if (MainApp.isOnlyOnDevice()) {
             return MainApp.string(R.string.drawer_item_on_device);
         } else {
-            if (capability.getServerName() == null || capability.getServerName().isEmpty()) {
+            // HLV: branded client always shows its own name instead of the server theming name ("Nextcloud")
+            if (MainApp.isClientBranded() || capability.getServerName() == null || capability.getServerName().isEmpty()) {
                 return MainApp.getAppContext().getResources().getString(R.string.default_display_name_for_root_folder);
             } else {
                 return capability.getServerName();

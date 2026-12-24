@@ -310,10 +310,11 @@ public class SettingsActivity extends PreferenceActivity
         boolean privacyEnabled = getResources().getBoolean(R.bool.privacy_enabled);
         Preference privacyPreference = findPreference("privacy");
         if (privacyPreference != null) {
-            if (privacyEnabled && URLUtil.isValidUrl(getString(R.string.privacy_url))) {
+            final String privacyUrlString = resolvePrivacyUrl();
+            if (privacyEnabled && URLUtil.isValidUrl(privacyUrlString)) {
                 privacyPreference.setOnPreferenceClickListener(preference -> {
                     try {
-                        Uri privacyUrl = Uri.parse(getString(R.string.privacy_url));
+                        Uri privacyUrl = Uri.parse(privacyUrlString);
                         String mimeType = MimeTypeUtil.getBestMimeTypeByFilename(privacyUrl.getLastPathSegment());
 
                         Intent intent;
@@ -702,8 +703,10 @@ public class SettingsActivity extends PreferenceActivity
     private void setupAllFilesAccessPreference(PreferenceCategory category) {
         Preference allFilesAccess = findPreference("allFilesAccess");
 
-        if (PermissionUtil.checkAllFilesAccess()) {
+        boolean allFilesAccessNotDeclared = MainApp.isClientBranded() && com.nextcloud.utils.BuildHelper.INSTANCE.isFlavourGPlay();
+        if (PermissionUtil.checkAllFilesAccess() || allFilesAccessNotDeclared) {
             category.removePreference(allFilesAccess);
+            return;
         } else {
             if (allFilesAccess.getParent() == null) {
                 category.addPreference(allFilesAccess);
@@ -1325,5 +1328,24 @@ public class SettingsActivity extends PreferenceActivity
     @Override
     public void returnVersion(Integer latestVersion) {
         FileActivity.showDevSnackbar(this, latestVersion, true, false);
+    }
+
+    /**
+     * HaiLua: privacy_url may be a path ("/hlvfile/privacy") on the signed-in account's server,
+     * so the app is not tied to a single server domain.
+     */
+    private String resolvePrivacyUrl() {
+        String configured = getString(R.string.privacy_url).trim();
+        if (!configured.startsWith("/")) {
+            return configured;
+        }
+        if (user == null || user.getServer() == null || user.getServer().getUri() == null) {
+            return "";
+        }
+        String base = user.getServer().getUri().toString();
+        while (base.endsWith("/")) {
+            base = base.substring(0, base.length() - 1);
+        }
+        return base + configured;
     }
 }

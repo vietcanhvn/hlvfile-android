@@ -145,8 +145,9 @@ public final class PushUtils {
                 String arbitraryValue;
                 if (!TextUtils.isEmpty(arbitraryValue = arbitraryDataProvider.getValue(account.name, KEY_PUSH))) {
                     PushConfigurationState pushArbitraryData = PushConfigurationState.fromJson(arbitraryValue);
+                    String proxyUrl = HlvPushServer.forServer(context, ocAccount.getBaseUri().toString());
                     final var unregisterResult = new UnregisterAccountDeviceForProxyOperation(
-                        context.getResources().getString(R.string.push_server_url),
+                        proxyUrl,
                         pushArbitraryData.getDeviceIdentifier(),
                         pushArbitraryData.getDeviceIdentifierSignature(),
                         pushArbitraryData.getUserPublicKey()).run();
@@ -198,20 +199,27 @@ public final class PushUtils {
                             TextUtils.isEmpty(providerValue)) {
                         try {
                             OwnCloudAccount ocAccount = new OwnCloudAccount(account, context);
+                            // HaiLua: proxy lives on the account's own server; skip push if it does not answer
+                            String proxyUrl = HlvPushServer.forServerIfReachable(context,
+                                                                                 ocAccount.getBaseUri().toString());
+                            if (TextUtils.isEmpty(proxyUrl)) {
+                                Log_OC.d(TAG, "No push proxy for " + account.name + ", push not registered");
+                                continue;
+                            }
                             NextcloudClient client = OwnCloudClientManagerFactory.getDefaultSingleton().
                                 getNextcloudClientFor(ocAccount, context);
 
                             RemoteOperationResult<PushResponse> remoteOperationResult =
                                 new RegisterAccountDeviceForNotificationsOperation(pushTokenHash,
                                                                                    publicKey,
-                                                                                   context.getResources().getString(R.string.push_server_url))
+                                                                                   proxyUrl)
                                     .execute(client);
 
                             if (remoteOperationResult.isSuccess()) {
                                 PushResponse pushResponse = remoteOperationResult.getResultData();
 
                                 RemoteOperationResult resultProxy = new RegisterAccountDeviceForProxyOperation(
-                                    context.getResources().getString(R.string.push_server_url),
+                                    proxyUrl,
                                     token, pushResponse.getDeviceIdentifier(),
                                     pushResponse.getSignature(),
                                     pushResponse.getPublicKey(),

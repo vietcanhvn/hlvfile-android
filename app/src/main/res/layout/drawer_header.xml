@@ -31,7 +31,7 @@
             android:contentDescription="@null"
             android:maxWidth="96dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/nextcloud_logo" />
+            android:src="@drawable/drawer_logo_hlv" />
 
         <TextView
             android:id="@+id/drawer_header_server_name"
@@ -44,8 +44,9 @@
             android:maxLines="2"
             android:textColor="@color/text_color_inverse"
             android:textSize="18sp"
+            android:text="@string/app_name"
             android:textStyle="bold"
-            android:visibility="gone"
+            android:visibility="visible"
             tools:ignore="RtlHardcoded" />
 
     </LinearLayout>
