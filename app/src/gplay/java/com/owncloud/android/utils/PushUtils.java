@@ -145,7 +145,8 @@ public final class PushUtils {
                 String arbitraryValue;
                 if (!TextUtils.isEmpty(arbitraryValue = arbitraryDataProvider.getValue(account.name, KEY_PUSH))) {
                     PushConfigurationState pushArbitraryData = PushConfigurationState.fromJson(arbitraryValue);
-                    String proxyUrl = HlvPushServer.forServer(context, ocAccount.getBaseUri().toString());
+                    String proxyUrl = HlvPushServer.forUnregistration(context, arbitraryDataProvider, account.name,
+                                                                      ocAccount.getBaseUri().toString());
                     final var unregisterResult = new UnregisterAccountDeviceForProxyOperation(
                         proxyUrl,
                         pushArbitraryData.getDeviceIdentifier(),
@@ -154,6 +155,7 @@ public final class PushUtils {
 
                     if (unregisterResult.isSuccess()) {
                         arbitraryDataProvider.deleteKeyForAccount(account.name, KEY_PUSH);
+                        arbitraryDataProvider.deleteKeyForAccount(account.name, HlvPushServer.KEY_USED_PUSH_PROXY);
                     }
                 }
             }
@@ -199,7 +201,7 @@ public final class PushUtils {
                             TextUtils.isEmpty(providerValue)) {
                         try {
                             OwnCloudAccount ocAccount = new OwnCloudAccount(account, context);
-                            // HaiLua: proxy lives on the account's own server; skip push if it does not answer
+                            // HaiLua: proxy of the account's own server if it answers, else the shared HaiLua proxy
                             String proxyUrl = HlvPushServer.forServerIfReachable(context,
                                                                                  ocAccount.getBaseUri().toString());
                             if (TextUtils.isEmpty(proxyUrl)) {
@@ -239,6 +241,8 @@ public final class PushUtils {
                                             deviceIdentifier, signature, userPublicKey, false);
                                     arbitraryDataProvider.storeOrUpdateKeyValue(account.name, KEY_PUSH,
                                             PushConfigurationState.toJson(pushArbitraryData));
+                                    arbitraryDataProvider.storeOrUpdateKeyValue(account.name,
+                                            HlvPushServer.KEY_USED_PUSH_PROXY, proxyUrl);
                                 }
                             } else if (remoteOperationResult.getCode() ==
                                     RemoteOperationResult.ResultCode.ACCOUNT_USES_STANDARD_PASSWORD) {

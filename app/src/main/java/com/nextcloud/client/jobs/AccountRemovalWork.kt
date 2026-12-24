@@ -81,6 +81,9 @@ class AccountRemovalWork(
         val arbitraryDataProvider: ArbitraryDataProvider = ArbitraryDataProviderImpl(context)
         val user = optionalUser.get()
         backgroundJobManager.cancelPeriodicContactsBackup(user)
+        // HaiLua: unregister push before the account is removed: the unregistration loop only sees existing
+        // accounts and needs the account's server and credentials (proxy stored per account in HlvPushServer)
+        unregisterPushNotifications(context, user, arbitraryDataProvider)
         val userRemoved = userAccountManager.removeUser(user)
         val storageManager = FileDataStorageManager(user, context.contentResolver)
 
@@ -90,9 +93,6 @@ class AccountRemovalWork(
             ContactsPreferenceActivity.PREFERENCE_CONTACTS_AUTOMATIC_BACKUP,
             "false"
         )
-        // unregister push notifications
-        unregisterPushNotifications(context, user, arbitraryDataProvider)
-
         // remove pending account removal
         arbitraryDataProvider.deleteKeyForAccount(user.accountName, ManageAccountsActivity.PENDING_FOR_REMOVAL)
 

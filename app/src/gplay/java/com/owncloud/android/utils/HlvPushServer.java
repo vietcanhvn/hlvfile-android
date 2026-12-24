@@ -9,6 +9,7 @@ import android.content.Context;
 import android.text.TextUtils;
 
 import com.owncloud.android.R;
+import com.owncloud.android.datamodel.ArbitraryDataProvider;
 import com.owncloud.android.lib.common.utils.Log_OC;
 
 import java.io.ByteArrayOutputStream;
@@ -22,8 +23,9 @@ import java.nio.charset.StandardCharsets;
  * <p>
  * If {@code push_server_url} starts with "/", it is a path on the account's own server
  * ({@code <server>/hlvfile-push}). Before registering, the proxy is probed; if it does not answer
- * as an HLV push proxy, no proxy is used for that account and the app behaves like an upstream
- * build without a configured push server (no push registration; notifications stay in the app).
+ * as an HLV push proxy, the shared HaiLua push proxy ({@code hlv_shared_push_proxy_url}) is used.
+ * The upstream Nextcloud push proxy is never used: it cannot deliver to the HaiLua Files app.
+ * The proxy an account registered with is stored per account, so unregistering goes to the same proxy.
  * A full URL in {@code push_server_url} is used as-is (upstream behaviour).
  */
 public final class HlvPushServer {
@@ -31,6 +33,8 @@ public final class HlvPushServer {
     private static final String TAG = "HlvPushServer";
     private static final int TIMEOUT_MS = 10_000;
     private static final String PROXY_SIGNATURE = "hlv-push-proxy";
+    /** Arbitrary data key (per account) holding the push proxy the account registered with. */
+    public static final String KEY_USED_PUSH_PROXY = "hlv_used_push_proxy";
 
     private HlvPushServer() {
     }
@@ -54,19 +58,42 @@ public final class HlvPushServer {
     }
 
     /**
-     * Like {@link #forServer} but returns empty if the derived proxy does not answer. Network call:
-     * do not call on the main thread.
+     * Push proxy to register an account with: {@link #forServer} if an HLV push proxy answers there,
+     * else the shared HaiLua push proxy. Network call: do not call on the main thread.
      */
     public static String forServerIfReachable(Context context, String serverBaseUrl) {
         String url = forServer(context, serverBaseUrl);
-        if (TextUtils.isEmpty(url)) {
-            return "";
-        }
         String configured = context.getResources().getString(R.string.push_server_url).trim();
         if (!configured.startsWith("/")) {
             return url; // explicit full URL: upstream behaviour, no probe
         }
-        return isHlvProxy(url) ? url : "";
+        if (!TextUtils.isEmpty(url) && isHlvProxy(url)) {
+            return url;
+        }
+        String shared = sharedProxy(context);
+        Log_OC.d(TAG, "No HLV push proxy at " + url + ", using shared push proxy " + shared);
+        return shared;
+    }
+
+    /** The shared HaiLua push proxy (without trailing slash). */
+    public static String sharedProxy(Context context) {
+        return context.getResources().getString(R.string.hlv_shared_push_proxy_url).trim();
+    }
+
+    /**
+     * Push proxy to unregister an account from, without network: the proxy stored when it registered,
+     * else {@link #forServer} (accounts registered by older versions), else the shared proxy.
+     */
+    public static String forUnregistration(Context context,
+                                           ArbitraryDataProvider arbitraryDataProvider,
+                                           String accountName,
+                                           String serverBaseUrl) {
+        String stored = arbitraryDataProvider.getValue(accountName, KEY_USED_PUSH_PROXY);
+        if (!TextUtils.isEmpty(stored)) {
+            return stored;
+        }
+        String url = forServer(context, serverBaseUrl);
+        return TextUtils.isEmpty(url) ? sharedProxy(context) : url;
     }
 
     private static boolean isHlvProxy(String proxyUrl) {

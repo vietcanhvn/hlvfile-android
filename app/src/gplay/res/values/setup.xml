@@ -9,6 +9,9 @@
     <!-- Push server url -->
     <!-- HaiLua: a value starting with "/" is a path on each account's server (see PushUtils) -->
     <string name="push_server_url" translatable="false">/hlvfile-push</string>
+    <!-- HaiLua: shared push proxy, used when <account server>/hlvfile-push does not answer as hlv-push-proxy.
+         The upstream Nextcloud proxy is never used: it cannot deliver to the HaiLua Files Firebase app. -->
+    <string name="hlv_shared_push_proxy_url" translatable="false">https://push.hailua.vip/hlvfile-push</string>
 
     <string name="default_web_client_id" translatable="false">911830853018-13teuab6d4nuf1oqi5ci6v5399tp1bvs.apps.googleusercontent.com</string>
     <string name="firebase_database_url" translatable="false"></string>
